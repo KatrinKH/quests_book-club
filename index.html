@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Пять квестов в Москве для команды из пяти человек.">
-  <title>Квесты для книжного клуба</title>
+  <title>Выбор квеста на 19 декабря 2026</title>
   <style>
     :root {
       --sage: #a2b398;
@@ -47,10 +47,7 @@
     }
     h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.06; }
     h1 { margin: 0 auto; max-width: 13ch; font-size: clamp(2.3rem, 6.7vw, 5.4rem); letter-spacing: -.045em; }
-    .hero p { margin: 1rem auto 1.4rem; max-width: 28ch; }
-    .hero-link, .quest-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2.65rem; padding: .48rem 1rem; border-radius: 100px; font-weight: 700; text-decoration: none; }
-    .hero-link { background: var(--gold); color: #412823; }
-    .hero-link:hover { background: #f8d78f; }
+    .quest-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2.65rem; padding: .48rem 1rem; border-radius: 100px; font-weight: 700; text-decoration: none; }
     .sprig { position: absolute; z-index: -1; bottom: 10%; width: 12%; height: 62%; color: var(--cream); }
     .sprig.left { left: 7%; transform: rotate(-19deg); }
     .sprig.right { right: 7%; transform: scaleX(-1) rotate(-19deg); color: #e79a86; }
@@ -65,8 +62,8 @@
     main { padding: clamp(3.1rem, 6.5vw, 5rem) 0 0; }
     h2 { margin: 0; text-align: center; color: var(--wine); font-size: clamp(2rem, 4.8vw, 3.6rem); letter-spacing: -.04em; }
     .ornament { display: block; margin: .75rem auto 1.65rem; width: 4rem; height: .7rem; background: radial-gradient(ellipse at bottom, transparent 56%, #68805b 60% 70%, transparent 74%) 0 0 / 1.33rem .65rem repeat-x; }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
-    .card { display: flex; flex-direction: column; min-width: 0; padding: .75rem; background: var(--card, #efd8ce); border-radius: 2.3rem 2.3rem 1.4rem 1.4rem; }
+    .cards { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
+    .card { min-height: var(--collapsed-card-height, 0px); display: flex; flex-direction: column; min-width: 0; padding: .75rem; background: var(--card, #efd8ce); border-radius: 2.3rem 2.3rem 1.4rem 1.4rem; }
     .card:nth-child(3n + 2) { --card: #efdfba; }
     .card:nth-child(3n + 3) { --card: #dfe6d1; }
     .photo { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 1.7rem 1.7rem .85rem .85rem; }
@@ -75,7 +72,7 @@
     .location { margin: 0 0 .85rem; font-style: normal; }
     .location a { color: var(--leaf); text-underline-offset: .2em; }
     .metro { display: block; font-size: .875rem; margin-top: .2rem; color: var(--leaf); }
-    .stats { display: grid; grid-template-columns: 1fr auto 1fr; width: 100%; gap: .5rem; margin: auto 0 .85rem; padding-top: .2rem; }
+    .stats { display: grid; grid-template-columns: 1fr auto 1fr; width: 100%; gap: .5rem; margin: 0 0 .85rem; }
     .stats div { display: flex; flex-direction: column; }
     .stats div:last-child { text-align: right; }
     .stats dt { font-size: .875rem; }
@@ -89,7 +86,13 @@
     .sessions tbody th { font-weight: 650; }
     .sessions thead th { font-size: .8rem; padding-inline: .15rem; }
     .stats div { min-width: 0; }
-    .quest-link { background: var(--wine); color: var(--cream); font-size: .875rem; }
+    .more-sessions { width: 100%; margin: -.45rem 0 .8rem; }
+    .more-sessions summary { width: fit-content; min-height: 2.25rem; padding: .4rem .2rem; cursor: pointer; color: var(--wine); font-weight: 700; }
+    .more-sessions .show-less, .more-sessions[open] .show-more { display: none; }
+    .more-sessions[open] .show-less { display: inline; }
+    .more-sessions .sessions { margin: .25rem 0 0; }
+    .cards.measuring .more-sessions .sessions { display: none; }
+    .quest-link { margin-top: auto; background: var(--wine); color: var(--cream); font-size: .875rem; }
     .quest-link:hover { background: #4c2028; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     footer { margin-top: 2.2rem; padding: 1rem; border-radius: 1rem; background: #eddbaf; text-align: center; font-size: .875rem; }
@@ -116,9 +119,7 @@
           <i class="stem"></i><i class="leaf one"></i><i class="leaf two"></i><i class="leaf three"></i>
           <div class="flower"><span style="--turn:0deg"></span><span style="--turn:72deg"></span><span style="--turn:144deg"></span><span style="--turn:216deg"></span><span style="--turn:288deg"></span></div>
         </div>
-        <h1>Квесты для книжного клуба</h1>
-        <p>Суббота, 19 декабря 2026 · команда из пяти человек</p>
-        <a class="hero-link" href="#quests">Смотреть квесты</a>
+        <h1>Выбор квеста на 19 декабря 2026</h1>
       </div>
     </header>
     <main>
@@ -146,11 +147,19 @@
                   <tr><th scope="row"><time datetime="2026-12-19T13:45+03:00">13:45</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T15:15+03:00">15:15</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T16:45+03:00">16:45</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+              </tbody>
+            </table>
+            <details class="more-sessions">
+              <summary><span class="show-more">Ещё (3)</span><span class="show-less">Свернуть</span></summary>
+              <table class="sessions" aria-label="Другие свободные сеансы">
+                <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+                <tbody>
                   <tr><th scope="row"><time datetime="2026-12-19T18:15+03:00">18:15</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T19:45+03:00">19:45</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T21:15+03:00">21:15</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </details>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/eho" aria-label="Открыть квест «Эхо»">Открыть квест</a>
           </div>
         </article>
@@ -175,12 +184,20 @@
                   <tr><th scope="row"><time datetime="2026-12-19T11:40+03:00">11:40</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T13:20+03:00">13:20</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T15:00+03:00">15:00</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+              </tbody>
+            </table>
+            <details class="more-sessions">
+              <summary><span class="show-more">Ещё (4)</span><span class="show-less">Свернуть</span></summary>
+              <table class="sessions" aria-label="Другие свободные сеансы">
+                <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+                <tbody>
                   <tr><th scope="row"><time datetime="2026-12-19T18:20+03:00">18:20</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T20:00+03:00">20:00</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T21:40+03:00">21:40</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T23:20+03:00">23:20</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </details>
             <a class="quest-link" href="https://mir-kvestov.ru/quests/quest-stars-obekt-foris" aria-label="Открыть квест «Объект «Форис»»">Открыть квест</a>
           </div>
         </article>
@@ -205,11 +222,19 @@
                   <tr><th scope="row"><time datetime="2026-12-19T11:20+03:00">11:20</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T13:00+03:00">13:00</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T14:40+03:00">14:40</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
+              </tbody>
+            </table>
+            <details class="more-sessions">
+              <summary><span class="show-more">Ещё (3)</span><span class="show-less">Свернуть</span></summary>
+              <table class="sessions" aria-label="Другие свободные сеансы">
+                <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+                <tbody>
                   <tr><th scope="row"><time datetime="2026-12-19T19:40+03:00">19:40</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T21:20+03:00">21:20</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T23:00+03:00">23:00</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </details>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/nazad-v-sssr-perezagruzka" aria-label="Открыть квест «Назад в СССР: перезагрузка»">Открыть квест</a>
           </div>
         </article>
@@ -234,11 +259,19 @@
                   <tr><th scope="row"><time datetime="2026-12-19T11:30+03:00">11:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T13:00+03:00">13:00</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T14:30+03:00">14:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+              </tbody>
+            </table>
+            <details class="more-sessions">
+              <summary><span class="show-more">Ещё (3)</span><span class="show-less">Свернуть</span></summary>
+              <table class="sessions" aria-label="Другие свободные сеансы">
+                <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+                <tbody>
                   <tr><th scope="row"><time datetime="2026-12-19T17:30+03:00">17:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T19:00+03:00">19:00</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T20:30+03:00">20:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </details>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/mech-korolya-artura" aria-label="Открыть квест «Меч короля Артура»">Открыть квест</a>
           </div>
         </article>
@@ -263,6 +296,13 @@
                   <tr><th scope="row"><time datetime="2026-12-19T11:00+03:00">11:00</time></th><td>10&nbsp;000&nbsp;₽</td><td>2&nbsp;000&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T12:20+03:00">12:20</time></th><td>10&nbsp;000&nbsp;₽</td><td>2&nbsp;000&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T13:40+03:00">13:40</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
+              </tbody>
+            </table>
+            <details class="more-sessions">
+              <summary><span class="show-more">Ещё (7)</span><span class="show-less">Свернуть</span></summary>
+              <table class="sessions" aria-label="Другие свободные сеансы">
+                <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+                <tbody>
                   <tr><th scope="row"><time datetime="2026-12-19T15:00+03:00">15:00</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T16:20+03:00">16:20</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T17:40+03:00">17:40</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
@@ -270,8 +310,9 @@
                   <tr><th scope="row"><time datetime="2026-12-19T20:20+03:00">20:20</time></th><td>11&nbsp;500&nbsp;₽</td><td>2&nbsp;300&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T21:40+03:00">21:40</time></th><td>11&nbsp;500&nbsp;₽</td><td>2&nbsp;300&nbsp;₽</td></tr>
                   <tr><th scope="row"><time datetime="2026-12-19T23:00+03:00">23:00</time></th><td>11&nbsp;500&nbsp;₽</td><td>2&nbsp;300&nbsp;₽</td></tr>
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </details>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/otel-grand-budapesht" aria-label="Открыть квест «Отель «Гранд Будапешт»»">Открыть квест</a>
           </div>
         </article>
@@ -279,5 +320,21 @@
     </main>
     <footer>Расписание и тарифы проверены 2 декабря 2026 года. Время московское. Перед бронированием проверьте наличие мест и цену на странице квеста.</footer>
   </div>
+  <script>
+    const grid = document.querySelector('.cards');
+    const cards = [...grid.querySelectorAll('.card')];
+
+    function matchCollapsedHeights() {
+      grid.classList.add('measuring');
+      grid.style.removeProperty('--collapsed-card-height');
+      const height = Math.max(...cards.map(card => card.offsetHeight));
+      grid.style.setProperty('--collapsed-card-height', height + 'px');
+      grid.classList.remove('measuring');
+    }
+
+    matchCollapsedHeights();
+    window.addEventListener('resize', matchCollapsedHeights);
+    window.addEventListener('load', matchCollapsedHeights, { once: true });
+  </script>
 </body>
 </html>
