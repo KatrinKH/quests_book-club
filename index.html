@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Семь квестов в Москве для команды из пяти человек.">
+  <meta name="description" content="Пять квестов в Москве для команды из пяти человек.">
   <title>Квесты для книжного клуба</title>
   <style>
     :root {
@@ -80,6 +80,15 @@
     .stats div:last-child { text-align: right; }
     .stats dt { font-size: .875rem; }
     .stats dd { margin: 0; color: var(--wine); font-weight: 750; }
+    .sessions { width: 100%; margin: 0 0 1rem; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .875rem; }
+    .sessions caption { margin-bottom: .35rem; color: var(--wine); text-align: left; font-size: 1rem; font-weight: 750; }
+    .sessions th, .sessions td { padding: .25rem 0; border-bottom: 1px solid #6c303933; }
+    .sessions th { text-align: left; }
+    .sessions td, .sessions thead th:not(:first-child) { text-align: right; }
+    .sessions td { white-space: nowrap; }
+    .sessions tbody th { font-weight: 650; }
+    .sessions thead th { font-size: .8rem; padding-inline: .15rem; }
+    .stats div { min-width: 0; }
     .quest-link { background: var(--wine); color: var(--cream); font-size: .875rem; }
     .quest-link:hover { background: #4c2028; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -108,7 +117,7 @@
           <div class="flower"><span style="--turn:0deg"></span><span style="--turn:72deg"></span><span style="--turn:144deg"></span><span style="--turn:216deg"></span><span style="--turn:288deg"></span></div>
         </div>
         <h1>Квесты для книжного клуба</h1>
-        <p>Семь вариантов для команды из пяти человек</p>
+        <p>Суббота, 19 декабря 2026 · команда из пяти человек</p>
         <a class="hero-link" href="#quests">Смотреть квесты</a>
       </div>
     </header>
@@ -126,9 +135,22 @@
             </address>
             <dl class="stats">
               <div><dt>За 5 человек</dt><dd>9&nbsp;000&nbsp;₽</dd></div>
-              <div><dt>Страх</dt><dd>4/5</dd></div>
+              <div><dt>Сложность</dt><dd>4/5</dd></div>
               <div><dt>С каждого</dt><dd>1&nbsp;800&nbsp;₽</dd></div>
             </dl>
+            <table class="sessions">
+              <caption>Свободные сеансы · 19 декабря</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+              <tbody>
+                  <tr><th scope="row"><time datetime="2026-12-19T12:15+03:00">12:15</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T13:45+03:00">13:45</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T15:15+03:00">15:15</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T16:45+03:00">16:45</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T18:15+03:00">18:15</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T19:45+03:00">19:45</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T21:15+03:00">21:15</time></th><td>9&nbsp;000&nbsp;₽</td><td>1&nbsp;800&nbsp;₽</td></tr>
+              </tbody>
+            </table>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/eho" aria-label="Открыть квест «Эхо»">Открыть квест</a>
           </div>
         </article>
@@ -142,26 +164,24 @@
             </address>
             <dl class="stats">
               <div><dt>За 5 человек</dt><dd>7&nbsp;500&nbsp;₽</dd></div>
-              <div><dt>Страх</dt><dd>3/4</dd></div>
+              <div><dt>Сложность</dt><dd>3/4</dd></div>
               <div><dt>С каждого</dt><dd>1&nbsp;500&nbsp;₽</dd></div>
             </dl>
+            <table class="sessions">
+              <caption>Свободные сеансы · 19 декабря</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+              <tbody>
+                  <tr><th scope="row"><time datetime="2026-12-19T10:00+03:00">10:00</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T11:40+03:00">11:40</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T13:20+03:00">13:20</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T15:00+03:00">15:00</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T18:20+03:00">18:20</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T20:00+03:00">20:00</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T21:40+03:00">21:40</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T23:20+03:00">23:20</time></th><td>7&nbsp;500&nbsp;₽</td><td>1&nbsp;500&nbsp;₽</td></tr>
+              </tbody>
+            </table>
             <a class="quest-link" href="https://mir-kvestov.ru/quests/quest-stars-obekt-foris" aria-label="Открыть квест «Объект «Форис»»">Открыть квест</a>
-          </div>
-        </article>
-        <article class="card">
-          <img class="photo" src="photos/claustrophobia-pryatki-v-msk2048.jpg" alt="Фото квеста «Прятки в МСК-2048»" width="800" height="500">
-          <div class="details">
-            <h3>Прятки в МСК-2048</h3>
-            <address class="location">
-              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D1%83%D0%BB.+%D0%A1%D0%B0%D0%BC%D0%BE%D0%BA%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%2C+4%2C+%D1%81%D1%82%D1%80.+32" aria-label="На карте: ул. Самокатная, 4, стр. 32">ул. Самокатная, 4, стр. 32</a>
-              <span class="metro">м. Площадь Ильича</span>
-            </address>
-            <dl class="stats">
-              <div><dt>За 5 человек</dt><dd>13&nbsp;500&nbsp;₽</dd></div>
-              <div><dt>Страх</dt><dd>0/4</dd></div>
-              <div><dt>С каждого</dt><dd>2&nbsp;700&nbsp;₽</dd></div>
-            </dl>
-            <a class="quest-link" href="https://mir-kvestov.ru/quests/claustrophobia-pryatki-v-msk2048" aria-label="Открыть квест «Прятки в МСК-2048»">Открыть квест</a>
           </div>
         </article>
         <article class="card">
@@ -173,10 +193,23 @@
               <span class="metro">м. Серпуховская</span>
             </address>
             <dl class="stats">
-              <div><dt>За 5 человек</dt><dd>9&nbsp;200&nbsp;₽</dd></div>
-              <div><dt>Страх</dt><dd>5/5</dd></div>
-              <div><dt>С каждого</dt><dd>1&nbsp;840&nbsp;₽</dd></div>
+              <div><dt>За 5 человек</dt><dd>8&nbsp;200–9&nbsp;200&nbsp;₽</dd></div>
+              <div><dt>Сложность</dt><dd>5/5</dd></div>
+              <div><dt>С каждого</dt><dd>1&nbsp;640–1&nbsp;840&nbsp;₽</dd></div>
             </dl>
+            <table class="sessions">
+              <caption>Свободные сеансы · 19 декабря</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+              <tbody>
+                  <tr><th scope="row"><time datetime="2026-12-19T09:40+03:00">09:40</time></th><td>8&nbsp;200&nbsp;₽</td><td>1&nbsp;640&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T11:20+03:00">11:20</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T13:00+03:00">13:00</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T14:40+03:00">14:40</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T19:40+03:00">19:40</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T21:20+03:00">21:20</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T23:00+03:00">23:00</time></th><td>9&nbsp;200&nbsp;₽</td><td>1&nbsp;840&nbsp;₽</td></tr>
+              </tbody>
+            </table>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/nazad-v-sssr-perezagruzka" aria-label="Открыть квест «Назад в СССР: перезагрузка»">Открыть квест</a>
           </div>
         </article>
@@ -190,9 +223,22 @@
             </address>
             <dl class="stats">
               <div><dt>За 5 человек</dt><dd>8&nbsp;000&nbsp;₽</dd></div>
-              <div><dt>Страх</dt><dd>5/5</dd></div>
+              <div><dt>Сложность</dt><dd>5/5</dd></div>
               <div><dt>С каждого</dt><dd>1&nbsp;600&nbsp;₽</dd></div>
             </dl>
+            <table class="sessions">
+              <caption>Свободные сеансы · 19 декабря</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+              <tbody>
+                  <tr><th scope="row"><time datetime="2026-12-19T10:00+03:00">10:00</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T11:30+03:00">11:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T13:00+03:00">13:00</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T14:30+03:00">14:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T17:30+03:00">17:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T19:00+03:00">19:00</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T20:30+03:00">20:30</time></th><td>8&nbsp;000&nbsp;₽</td><td>1&nbsp;600&nbsp;₽</td></tr>
+              </tbody>
+            </table>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/mech-korolya-artura" aria-label="Открыть квест «Меч короля Артура»">Открыть квест</a>
           </div>
         </article>
@@ -205,32 +251,33 @@
               <span class="metro">м. Шаболовская</span>
             </address>
             <dl class="stats">
-              <div><dt>За 5 человек</dt><dd>11&nbsp;500&nbsp;₽</dd></div>
-              <div><dt>Страх</dt><dd>4/5</dd></div>
-              <div><dt>С каждого</dt><dd>2&nbsp;300&nbsp;₽</dd></div>
+              <div><dt>За 5 человек</dt><dd>10&nbsp;000–11&nbsp;500&nbsp;₽</dd></div>
+              <div><dt>Сложность</dt><dd>4/5</dd></div>
+              <div><dt>С каждого</dt><dd>2&nbsp;000–2&nbsp;300&nbsp;₽</dd></div>
             </dl>
+            <table class="sessions">
+              <caption>Свободные сеансы · 19 декабря</caption>
+              <thead><tr><th scope="col">Время</th><th scope="col">За пятерых</th><th scope="col">С каждого</th></tr></thead>
+              <tbody>
+                  <tr><th scope="row"><time datetime="2026-12-19T09:40+03:00">09:40</time></th><td>10&nbsp;000&nbsp;₽</td><td>2&nbsp;000&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T11:00+03:00">11:00</time></th><td>10&nbsp;000&nbsp;₽</td><td>2&nbsp;000&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T12:20+03:00">12:20</time></th><td>10&nbsp;000&nbsp;₽</td><td>2&nbsp;000&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T13:40+03:00">13:40</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T15:00+03:00">15:00</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T16:20+03:00">16:20</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T17:40+03:00">17:40</time></th><td>10&nbsp;500&nbsp;₽</td><td>2&nbsp;100&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T19:00+03:00">19:00</time></th><td>11&nbsp;500&nbsp;₽</td><td>2&nbsp;300&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T20:20+03:00">20:20</time></th><td>11&nbsp;500&nbsp;₽</td><td>2&nbsp;300&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T21:40+03:00">21:40</time></th><td>11&nbsp;500&nbsp;₽</td><td>2&nbsp;300&nbsp;₽</td></tr>
+                  <tr><th scope="row"><time datetime="2026-12-19T23:00+03:00">23:00</time></th><td>11&nbsp;500&nbsp;₽</td><td>2&nbsp;300&nbsp;₽</td></tr>
+              </tbody>
+            </table>
             <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/otel-grand-budapesht" aria-label="Открыть квест «Отель «Гранд Будапешт»»">Открыть квест</a>
-          </div>
-        </article>
-        <article class="card">
-          <img class="photo" src="photos/7-zagadok-faraona.jpg" alt="Фото квеста «7 загадок Фараона»" width="800" height="500" loading="lazy">
-          <div class="details">
-            <h3>7 загадок Фараона</h3>
-            <address class="location">
-              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82+%D0%9C%D0%B8%D1%80%D0%B0%2C+79" aria-label="На карте: проспект Мира, 79">проспект Мира, 79</a>
-              <span class="metro">м. Рижская</span>
-            </address>
-            <dl class="stats">
-              <div><dt>За 5 человек</dt><dd>8&nbsp;800&nbsp;₽</dd></div>
-              <div><dt>Страх</dt><dd>5/5</dd></div>
-              <div><dt>С каждого</dt><dd>1&nbsp;760&nbsp;₽</dd></div>
-            </dl>
-            <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/7-zagadok-faraona" aria-label="Открыть квест «7 загадок Фараона»">Открыть квест</a>
           </div>
         </article>
       </div>
     </main>
-    <footer>Цена максимальная, при учете самого дорого времени. Остальные будут дешевле. Актуальные цены и свободное время указаны на страницах квестов.</footer>
+    <footer>Расписание и тарифы проверены 2 декабря 2026 года. Время московское. Перед бронированием проверьте наличие мест и цену на странице квеста.</footer>
   </div>
 </body>
 </html>
