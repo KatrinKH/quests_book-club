@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Семь квестов в Москве для команды из пяти человек.">
+  <title>Квесты для книжного клуба</title>
+  <style>
+    :root {
+      --sage: #a2b398;
+      --cream: #fbf3e1;
+      --wine: #6c3039;
+      --leaf: #40543c;
+      --ink: #3e302a;
+      --gold: #ebbe68;
+      font: 100%/1.5 system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--sage); color: var(--ink); }
+    .page {
+      max-width: 80rem;
+      margin: clamp(.65rem, 3vw, 2.75rem) auto;
+      width: calc(100% - clamp(1.3rem, 6vw, 5.5rem));
+      padding: clamp(.7rem, 2.8vw, 2rem);
+      border-radius: clamp(1.4rem, 3vw, 2.5rem);
+      background: var(--cream);
+      box-shadow: 0 12px 35px #29352728;
+    }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .35rem .8rem 1rem; color: var(--wine); font-size: .875rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .masthead span:last-child { color: var(--leaf); letter-spacing: .07em; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      text-align: center;
+      padding: clamp(2.4rem, 6.4vw, 5rem) .75rem clamp(2rem, 5vw, 4rem);
+      border-radius: 1.65rem 1.65rem 0 0;
+      color: var(--cream);
+      background: radial-gradient(ellipse at 50% 30%, #85454d, var(--wine) 72%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 100% 0 auto;
+      height: 1.1rem;
+      background: radial-gradient(ellipse 50% 100% at 50% 0, var(--wine) 98%, transparent 100%) 0 0 / 2.5rem 100% repeat-x;
+      background-repeat: round no-repeat;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.06; }
+    h1 { margin: 0 auto; max-width: 13ch; font-size: clamp(2.3rem, 6.7vw, 5.4rem); letter-spacing: -.045em; }
+    .hero p { margin: 1rem auto 1.4rem; max-width: 28ch; }
+    .hero-link, .quest-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2.65rem; padding: .48rem 1rem; border-radius: 100px; font-weight: 700; text-decoration: none; }
+    .hero-link { background: var(--gold); color: #412823; }
+    .hero-link:hover { background: #f8d78f; }
+    .sprig { position: absolute; z-index: -1; bottom: 10%; width: 12%; height: 62%; color: var(--cream); }
+    .sprig.left { left: 7%; transform: rotate(-19deg); }
+    .sprig.right { right: 7%; transform: scaleX(-1) rotate(-19deg); color: #e79a86; }
+    .stem { position: absolute; left: 46%; top: 17%; bottom: 0; width: 54%; border-left: .22rem solid #a6b593; border-radius: 45%; transform: rotate(10deg); }
+    .leaf { position: absolute; width: 53%; height: 16%; background: #a6b593; border-radius: 100% 0 100% 0; }
+    .leaf.one { left: 48%; top: 41%; transform: rotate(-19deg); }
+    .leaf.two { right: 48%; top: 56%; transform: scaleX(-1) rotate(-17deg); background: #799172; }
+    .leaf.three { left: 45%; top: 69%; transform: rotate(-18deg); }
+    .flower { position: absolute; left: 49%; top: 18%; width: clamp(1.4rem, 5.5vw, 4.25rem); aspect-ratio: 1; transform: translate(-50%, -50%); }
+    .flower span { position: absolute; left: 34%; top: 0; width: 32%; height: 51%; border-radius: 70%; background: currentColor; transform-origin: 50% 98%; transform: rotate(var(--turn)); }
+    .flower::after { content: ""; position: absolute; inset: 37%; border-radius: 50%; background: var(--gold); }
+    main { padding: clamp(3.1rem, 6.5vw, 5rem) 0 0; }
+    h2 { margin: 0; text-align: center; color: var(--wine); font-size: clamp(2rem, 4.8vw, 3.6rem); letter-spacing: -.04em; }
+    .ornament { display: block; margin: .75rem auto 1.65rem; width: 4rem; height: .7rem; background: radial-gradient(ellipse at bottom, transparent 56%, #68805b 60% 70%, transparent 74%) 0 0 / 1.33rem .65rem repeat-x; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
+    .card { display: flex; flex-direction: column; min-width: 0; padding: .75rem; background: var(--card, #efd8ce); border-radius: 2.3rem 2.3rem 1.4rem 1.4rem; }
+    .card:nth-child(3n + 2) { --card: #efdfba; }
+    .card:nth-child(3n + 3) { --card: #dfe6d1; }
+    .photo { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 1.7rem 1.7rem .85rem .85rem; }
+    .details { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: .9rem clamp(.25rem, 1.2vw, .8rem) .45rem; }
+    h3 { margin: 0 0 .55rem; font-size: clamp(1.35rem, 2.2vw, 1.9rem); color: var(--wine); }
+    .location { margin: 0 0 .85rem; font-style: normal; }
+    .location a { color: var(--leaf); text-underline-offset: .2em; }
+    .metro { display: block; font-size: .875rem; margin-top: .2rem; color: var(--leaf); }
+    .stats { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin: auto 0 .85rem; padding-top: .2rem; }
+    .stats div { display: flex; flex-direction: column; }
+    .stats dt { font-size: .875rem; }
+    .stats dd { margin: 0; color: var(--wine); font-weight: 750; }
+    .quest-link { background: var(--wine); color: var(--cream); font-size: .875rem; }
+    .quest-link:hover { background: #4c2028; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    footer { margin-top: 2.2rem; padding: 1rem; border-radius: 1rem; background: #eddbaf; text-align: center; font-size: .875rem; }
+    @media (max-width: 58rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 35rem) {
+      .cards { grid-template-columns: 1fr; }
+      .masthead { padding-inline: .2rem; letter-spacing: .06em; }
+      .sprig.left { left: 3%; }
+      .sprig.right { right: 3%; }
+      .sprig { bottom: 9%; height: 34%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="masthead"><span>Книжный клуб</span><span>Москва</span></div>
+      <div class="hero">
+        <div class="sprig left" aria-hidden="true">
+          <i class="stem"></i><i class="leaf one"></i><i class="leaf two"></i><i class="leaf three"></i>
+          <div class="flower"><span style="--turn:0deg"></span><span style="--turn:72deg"></span><span style="--turn:144deg"></span><span style="--turn:216deg"></span><span style="--turn:288deg"></span></div>
+        </div>
+        <div class="sprig right" aria-hidden="true">
+          <i class="stem"></i><i class="leaf one"></i><i class="leaf two"></i><i class="leaf three"></i>
+          <div class="flower"><span style="--turn:0deg"></span><span style="--turn:72deg"></span><span style="--turn:144deg"></span><span style="--turn:216deg"></span><span style="--turn:288deg"></span></div>
+        </div>
+        <h1>Квесты для книжного клуба</h1>
+        <p>Семь вариантов для команды из пяти человек</p>
+        <a class="hero-link" href="#quests">Смотреть квесты</a>
+      </div>
+    </header>
+    <main>
+      <h2 id="quests">Куда пойдём?</h2>
+      <span class="ornament" aria-hidden="true"></span>
+      <div class="cards">
+        <article class="card">
+          <img class="photo" src="photos/eho.jpg" alt="Фото квеста «Эхо»" width="800" height="500">
+          <div class="details">
+            <h3>Эхо</h3>
+            <address class="location">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D1%83%D0%BB.+%D0%A1%D1%83%D0%B2%D0%BE%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C+24" aria-label="На карте: ул. Суворовская, 24">ул. Суворовская, 24</a>
+              <span class="metro">м. Преображенская площадь</span>
+            </address>
+            <dl class="stats">
+              <div><dt>За 5 человек</dt><dd>9&nbsp;000&nbsp;₽</dd></div>
+              <div><dt>Страх</dt><dd>4/5</dd></div>
+            </dl>
+            <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/eho" aria-label="Открыть квест «Эхо»">Открыть квест</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="photo" src="photos/quest-stars-obekt-foris.jpg" alt="Фото квеста «Объект «Форис»»" width="800" height="500">
+          <div class="details">
+            <h3>Объект «Форис»</h3>
+            <address class="location">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BB%D0%B8%D1%82%D0%BD%D1%8B%D0%B9+%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C+3%D0%90%2C+%D1%81%D1%82%D1%80.+1" aria-label="На карте: Электролитный проезд, 3А, стр. 1">Электролитный проезд, 3А, стр. 1</a>
+              <span class="metro">м. Нагорная</span>
+            </address>
+            <dl class="stats">
+              <div><dt>За 5 человек</dt><dd>7&nbsp;500&nbsp;₽</dd></div>
+              <div><dt>Страх</dt><dd>3/4</dd></div>
+            </dl>
+            <a class="quest-link" href="https://mir-kvestov.ru/quests/quest-stars-obekt-foris" aria-label="Открыть квест «Объект «Форис»»">Открыть квест</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="photo" src="photos/claustrophobia-pryatki-v-msk2048.jpg" alt="Фото квеста «Прятки в МСК-2048»" width="800" height="500">
+          <div class="details">
+            <h3>Прятки в МСК-2048</h3>
+            <address class="location">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D1%83%D0%BB.+%D0%A1%D0%B0%D0%BC%D0%BE%D0%BA%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%2C+4%2C+%D1%81%D1%82%D1%80.+32" aria-label="На карте: ул. Самокатная, 4, стр. 32">ул. Самокатная, 4, стр. 32</a>
+              <span class="metro">м. Площадь Ильича</span>
+            </address>
+            <dl class="stats">
+              <div><dt>За 5 человек</dt><dd>13&nbsp;500&nbsp;₽</dd></div>
+              <div><dt>Страх</dt><dd>0/4</dd></div>
+            </dl>
+            <a class="quest-link" href="https://mir-kvestov.ru/quests/claustrophobia-pryatki-v-msk2048" aria-label="Открыть квест «Прятки в МСК-2048»">Открыть квест</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="photo" src="photos/nazad-v-sssr-perezagruzka.jpg" alt="Фото квеста «Назад в СССР: перезагрузка»" width="800" height="500" loading="lazy">
+          <div class="details">
+            <h3>Назад в СССР: перезагрузка</h3>
+            <address class="location">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D0%B9%D0%BD%D1%8B%D0%B9+%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C+1%2C+%D0%BA.+10" aria-label="На карте: Партийный переулок, 1, к. 10">Партийный переулок, 1, к. 10</a>
+              <span class="metro">м. Серпуховская</span>
+            </address>
+            <dl class="stats">
+              <div><dt>За 5 человек</dt><dd>9&nbsp;200&nbsp;₽</dd></div>
+              <div><dt>Страх</dt><dd>5/5</dd></div>
+            </dl>
+            <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/nazad-v-sssr-perezagruzka" aria-label="Открыть квест «Назад в СССР: перезагрузка»">Открыть квест</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="photo" src="photos/mech-korolya-artura.jpg" alt="Фото квеста «Меч короля Артура»" width="800" height="500" loading="lazy">
+          <div class="details">
+            <h3>Меч короля Артура</h3>
+            <address class="location">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%BF%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C+1%2C+%D1%81%D1%82%D1%80.+2" aria-label="На карте: Старопетровский проезд, 1, стр. 2">Старопетровский проезд, 1, стр. 2</a>
+              <span class="metro">м. Войковская</span>
+            </address>
+            <dl class="stats">
+              <div><dt>За 5 человек</dt><dd>8&nbsp;000&nbsp;₽</dd></div>
+              <div><dt>Страх</dt><dd>5/5</dd></div>
+            </dl>
+            <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/mech-korolya-artura" aria-label="Открыть квест «Меч короля Артура»">Открыть квест</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="photo" src="photos/otel-grand-budapesht.jpg" alt="Фото квеста «Отель «Гранд Будапешт»»" width="800" height="500" loading="lazy">
+          <div class="details">
+            <h3>Отель «Гранд Будапешт»</h3>
+            <address class="location">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D1%83%D0%BB.+%D0%9C%D0%B0%D0%BB%D0%B0%D1%8F+%D0%9A%D0%B0%D0%BB%D1%83%D0%B6%D1%81%D0%BA%D0%B0%D1%8F%2C+12" aria-label="На карте: ул. Малая Калужская, 12">ул. Малая Калужская, 12</a>
+              <span class="metro">м. Шаболовская</span>
+            </address>
+            <dl class="stats">
+              <div><dt>За 5 человек</dt><dd>11&nbsp;500&nbsp;₽</dd></div>
+              <div><dt>Страх</dt><dd>4/5</dd></div>
+            </dl>
+            <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/otel-grand-budapesht" aria-label="Открыть квест «Отель «Гранд Будапешт»»">Открыть квест</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="photo" src="photos/7-zagadok-faraona.jpg" alt="Фото квеста «7 загадок Фараона»" width="800" height="500" loading="lazy">
+          <div class="details">
+            <h3>7 загадок Фараона</h3>
+            <address class="location">
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C+%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82+%D0%9C%D0%B8%D1%80%D0%B0%2C+79" aria-label="На карте: проспект Мира, 79">проспект Мира, 79</a>
+              <span class="metro">м. Рижская</span>
+            </address>
+            <dl class="stats">
+              <div><dt>За 5 человек</dt><dd>8&nbsp;800&nbsp;₽</dd></div>
+              <div><dt>Страх</dt><dd>5/5</dd></div>
+            </dl>
+            <a class="quest-link" href="https://claustrophobia.com/moscow/kvest/7-zagadok-faraona" aria-label="Открыть квест «7 загадок Фараона»">Открыть квест</a>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>Цена максимальная, при учете самого дорого времени. Остальные будут дешевле. Актуальные цены и свободное время указаны на страницах квестов.</footer>
+  </div>
+</body>
+</html>
